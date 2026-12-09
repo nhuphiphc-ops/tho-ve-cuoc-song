@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tho-ve-cuoc-song-v69';
+const CACHE_NAME = 'tho-ve-cuoc-song-v70';
 const ASSETS = [
   './',
   './index.html',
@@ -6,6 +6,7 @@ const ASSETS = [
   './tieng_trung.json',
   './kinh_dich.json',
   './than_chu.json',
+  './sam_hoi.json',
   './phap_cu.json',
   './co_nhan.json',
   './nhan_nhan.json',
