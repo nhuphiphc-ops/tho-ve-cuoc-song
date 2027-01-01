@@ -15755,14 +15755,14 @@
               <span class="text-[11px] text-slate-400 font-bold uppercase">Nguyễn Như Phi</span>
               <div class="flex items-center gap-1.5 sm:gap-2">
                 <button 
-                  onclick="playPoemAudio(event, '${p.ten_bai_tho.replace(/'/g, "\\'")}', '${p.noi_dung.replace(/\n/g, '\\n').replace(/'/g, "\\'")}')" 
+                  onclick="playPoemAudioByStt(event, ${p.stt})" 
                   class="p-2 rounded-xl bg-slate-900 border border-slate-800 text-rose-400 hover:text-white hover:bg-rose-950/40 transition-all cursor-pointer flex items-center gap-1 text-xs font-bold" 
                   title="Nghe đọc bài thơ"
                 >
                   <svg class="w-3.5 h-3.5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
                   <span class="hidden sm:inline">Nghe</span>
                 </button>
-                <button onclick="copyPoemText('${p.ten_bai_tho.replace(/'/g, "\\'")}', '${p.noi_dung.replace(/\n/g, '\\n').replace(/'/g, "\\'")}')" class="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition-all cursor-pointer" title="Sao chép bài thơ">
+                <button onclick="copyPoemByStt(${p.stt})" class="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition-all cursor-pointer" title="Sao chép bài thơ">
                   📋
                 </button>
                 <button onclick="openPoemModal(${p.stt})" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 hover:text-white text-xs font-bold transition-all cursor-pointer">
@@ -15774,6 +15774,9 @@
         `;
       }).join('');
     }
+
+    window.playPoemAudioByStt = function(e, stt) { const p = poems.find(x => x.stt === stt); if (p) window.playPoemAudio(e, p.ten_bai_tho, p.noi_dung); };
+    window.copyPoemByStt = function(stt) { const p = poems.find(x => x.stt === stt); if (p) window.copyPoemText(p.ten_bai_tho, p.noi_dung); };
 
     window.copyPoemText = function(title, content) {
       const fullText = `【${title}】\nTác giả: Nguyễn Như Phi\n\n${content}\n\n(Trích từ Cổ Học Tinh Hoa)`;
