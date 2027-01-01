@@ -13533,8 +13533,8 @@
 
     window.playTTS = function(e, text, forceLang) {
       if (e) {
-        e.stopPropagation();
-        e.preventDefault();
+        if (typeof e.stopPropagation === 'function') e.stopPropagation();
+        if (typeof e.preventDefault === 'function') e.preventDefault();
       }
       if (!text) return;
 
